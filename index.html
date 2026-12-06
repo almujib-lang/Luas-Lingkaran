@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pembuktian Luas Lingkaran</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--text:#1e2340;--muted:#667090;--line:#e3e7f3;--acc:#6d5efc;--acc2:#14b8a6;--grid:#d9def0;--sh:0 10px 30px rgba(60,70,140,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1020;--card:#171a31;--text:#eceefc;--muted:#9aa2c8;--line:#2a2f52;--acc:#8b7dff;--acc2:#2dd4bf;--grid:#262b4d;--sh:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1020;--card:#171a31;--text:#eceefc;--muted:#9aa2c8;--line:#2a2f52;--acc:#8b7dff;--acc2:#2dd4bf;--grid:#262b4d;--sh:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#5b4bf5,#14b8a6,#ec4899,#5b4bf5);background-size:300% 300%;animation:flow 14s ease infinite;color:#fff;padding:34px 16px 70px;text-align:center}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero>*:not(.sym){position:relative;z-index:1}
+.sym{position:absolute;bottom:-40px;font-weight:800;color:rgba(255,255,255,.4);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-300px) rotate(40deg);opacity:0}}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:drift 22s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:340px;height:340px;background:#6d5efc;left:-80px;top:20%}
+.bg i:nth-child(2){width:300px;height:300px;background:#14b8a6;right:-60px;top:45%;animation-delay:-8s}
+.bg i:nth-child(3){width:260px;height:260px;background:#ec4899;left:35%;bottom:-80px;animation-delay:-15s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,-80px) scale(1.25)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 rgba(109,94,252,0)}50%{box-shadow:0 0 28px rgba(109,94,252,.5)}}
+.wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.hero,.bg i,.sym,.big.on{animation:none!important}}
+.hero h1{margin:0;font-size:clamp(1.6rem,5vw,2.4rem);font-weight:800}
+.hero p{margin:6px auto 0;max-width:600px;opacity:.92}
+.pill{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 14px;font-size:.8rem;font-weight:600;margin-bottom:10px}
+.wrap{max-width:980px;margin:-48px auto 0;padding:0 14px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:16px;box-shadow:var(--sh)}
+.stage{border-radius:14px;background-image:radial-gradient(var(--grid) 1.2px,transparent 1.2px);background-size:22px 22px}
+canvas{width:100%;height:auto;aspect-ratio:900/340;display:block}
+.chips{display:flex;gap:8px;margin:12px 0 6px;flex-wrap:wrap}
+.big.on{animation:glow 2.2s ease-in-out infinite}
+.chip{flex:1 1 90px;text-align:center;padding:8px 4px;border-radius:12px;border:2px solid var(--line);color:var(--muted);font-weight:700;font-size:.9rem;transition:.3s}
+.chip.on{border-color:var(--acc);background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;transform:translateY(-2px)}
+.step{min-height:3em;font-weight:600}
+.big{text-align:center;font-size:1.5rem;font-weight:800;padding:10px;border-radius:14px;background:linear-gradient(135deg,rgba(109,94,252,.14),rgba(20,184,166,.14));opacity:0;transform:scale(.9);transition:.5s;margin-top:6px}
+.big.on{opacity:1;transform:none}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px}
+.ctl{flex:1 1 240px}
+.ctl label{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted);font-weight:600}
+.ctl label b{color:var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+input[type=number]{width:84px;padding:7px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;font-weight:700}
+button{font:inherit;font-weight:700;padding:9px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;transition:.15s}
+button:hover{border-color:var(--acc);transform:translateY(-1px)}
+button.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));border:0;color:#fff;box-shadow:0 6px 16px rgba(109,94,252,.35)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+h2{font-size:1.15rem;margin:0 0 10px}
+.f{padding:8px 12px;margin-bottom:8px;border-radius:12px;background:var(--bg);border-left:4px solid var(--acc2)}
+.f span{color:var(--acc);font-weight:800}
+ol{margin:0;padding-left:0;list-style:none;counter-item:n}
+ol li{counter-increment:n;position:relative;padding:4px 0 8px 40px}
+ol li::before{content:counter(n);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-weight:800;display:grid;place-items:center;font-size:.85rem}
+.tg{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer;padding:6px 4px}
+.tg input{width:20px;height:20px;accent-color:var(--acc)}
+.off{display:none}
+.note{font-size:.88rem;color:var(--muted);margin:4px 0 0}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<div class="hero">
+  <span class="sym" style="left:6%;font-size:34px;animation-duration:9s">π</span>
+  <span class="sym" style="left:24%;font-size:26px;animation-duration:12s;animation-delay:-4s">r²</span>
+  <span class="sym" style="left:46%;font-size:30px;animation-duration:10s;animation-delay:-7s">½</span>
+  <span class="sym" style="left:68%;font-size:34px;animation-duration:13s;animation-delay:-2s">∠</span>
+  <span class="sym" style="left:88%;font-size:28px;animation-duration:11s;animation-delay:-9s">○</span>
+  <span class="pill">Media Pembelajaran Matematika</span>
+  <h1>Pembuktian Luas Lingkaran</h1>
+  <p>Potong lingkaran menjadi banyak juring, susun, dan temukan sendiri mengapa luasnya πr².</p>
+</div>
+<div class="wrap">
+  <div class="card">
+    <div class="stage"><canvas id="cv"></canvas></div>
+    <div class="chips"><div class="chip" id="c1">1 · Potong</div><div class="chip" id="c2">2 · Susun</div><div class="chip" id="c3">3 · Luruskan</div></div>
+    <div class="step" id="step"></div>
+    <div class="big" id="big">L = πr × r = πr²</div>
+    <div class="row">
+      <div class="ctl"><label>Banyak juring (n) <b id="nv">12</b></label><input type="range" id="n" min="4" max="72" step="2" value="4"></div>
+      <div class="ctl"><label>Susun juring <b id="tv">0%</b></label><input type="range" id="t" min="0" max="100" value="0"></div>
+      <div class="ctl" id="slc"><label>Luruskan tepi (n → ∞) <b id="sv">0%</b></label><input type="range" id="sl" min="0" max="100" value="0"></div>
+    </div>
+    <div class="row">
+      <button class="pri" id="play">▶ Putar animasi</button>
+      <button id="reset">↺ Ulang</button>
+      <label class="tg"><input type="checkbox" id="ls" checked> Fitur luruskan tepi</label>
+      <button data-n="8">n = 8</button><button data-n="16">n = 16</button><button data-n="36">n = 36</button><button data-n="72">n = 72</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>🧮 Hitung bersama</h2>
+      <div class="row" style="margin:0 0 10px"><label for="r"><b>Jari-jari r =</b></label><input type="number" id="r" value="7" min="1" max="100" step="1"><span>cm</span></div>
+      <div class="f">Keliling: K = 2πr = <span id="k"></span> cm</div>
+      <div class="f">Panjang: p = ½K = πr = <span id="p"></span> cm</div>
+      <div class="f">Lebar: l = r = <span id="l"></span> cm</div>
+      <div class="f">Luas = p × l = πr² = <span id="L"></span> cm²</div>
+      <div class="f">Jumlah luas n juring ≈ <span id="sn"></span> cm²</div>
+      <p class="note">Makin besar n, jumlah luas juring makin mendekati πr².</p>
+    </div>
+    <div class="card">
+      <h2>📘 Alur pembuktian</h2>
+      <ol>
+        <li>Bagi lingkaran berjari-jari <b>r</b> menjadi <b>n</b> juring sama besar.</li>
+        <li>Potong satu juring menjadi dua bagian. Susun juring berselang-seling, lalu letakkan dua setengah juring di ujung kiri dan kanan.</li>
+        <li>Susunan mendekati persegi panjang, makin mirip saat n membesar.</li>
+        <li>Panjang = ½ keliling = <b>πr</b>, lebar = jari-jari = <b>r</b>.</li>
+        <li>Luas lingkaran = πr × r = <b>πr²</b>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>💭 Pertanyaan refleksi</h2>
+    <ol>
+      <li>Apa yang terjadi pada tepi atas dan bawah susunan ketika n semakin besar?</li>
+      <li>Mengapa panjang persegi panjang sama dengan setengah keliling, bukan satu keliling penuh?</li>
+      <li>Jika jari-jari diperbesar dua kali, berapa kali luas lingkaran menjadi lebih besar?</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+(function(){
+  var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+  var W=900,H=340,dpr=Math.min(window.devicePixelRatio||1,2);
+  function size(){W=Math.max(280,Math.round(cv.parentNode.clientWidth));H=W<560?Math.round(W*0.66):340;cv.style.aspectRatio='auto';cv.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr}
+  size();
+  var n=4,t=0,u=0,raf=null,rot=0,en=true;
+  var $=function(i){return document.getElementById(i)};
+  function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+  function sm(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+
+  function draw(){
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    var P=Math.PI,th=2*P/n,al=th/2,tn=Math.tan(al);
+    var R=Math.min(125,(W-110)/(n*tn),(H-50)/2.1),cx=W/2,cy=H/2,yT=cy-R/2;
+    var xA=cx-n*R*tn/2,xL=cx-P*R/2,sw=P*R/n,M=14;
+    var bg=css('--card'),tx=css('--text'),mu=css('--muted');
+    var us=sm(u),rt=rot*(1-sm(t*40)),lw=n>40?0.5:1.4;
+    ctx.lineJoin='round';ctx.lineWidth=lw;
+    if(en&&t>0.98&&us<0.98){ctx.strokeStyle=mu;ctx.lineWidth=1;ctx.setLineDash([6,5]);ctx.strokeRect(xL,yT,P*R,R);ctx.setLineDash([]);ctx.lineWidth=lw}
+    ctx.shadowColor='rgba(40,40,100,.25)';ctx.shadowBlur=(n<=24&&us<0.5)?8:0;ctx.shadowOffsetY=2;
+    for(var j=0;j<=n;j++){
+      var half=(j===0||j===n),sec=half?0:j,w=half?al/2:al;
+      var c0=-P/2+(sec+0.5)*th+rt,up=j%2===0,T=up?P/2:-P/2;
+      if(j===0){c0-=al/2;T=P/2-al/2}
+      if(j===n){c0+=al/2;T=P/2+al/2}
+      var d=((T-c0+P)%(2*P)+2*P)%(2*P)-P;
+      var e=sm(t*1.5-0.5*j/(n+1));
+      var ax=cx+(xA+j*R*tn-cx)*e,ay=cy+((up?yT:yT+R)-cy)*e,c=c0+d*e;
+      var wd=half?sw/2:sw,l=j===0?xL:(j===n?xL+P*R-wd:xL+sw/2+(j-1)*sw);
+      ctx.beginPath();
+      for(var i=0;i<M+3;i++){
+        var rx=ax,ry=ay,sx,sy,k=i-1;
+        if(i>0&&i<M+2){var an=c-w+2*w*k/M;rx=ax+R*Math.cos(an);ry=ay+R*Math.sin(an)}
+        if(i===0){sx=up?l+wd:l;sy=up?yT:yT+R}
+        else if(i===M+2){sx=up?l:l+wd;sy=up?yT:yT+R}
+        else{sx=up?l+wd-wd*k/M:l+wd*k/M;sy=up?yT+R:yT}
+        var px=rx+(sx-rx)*us,py=ry+(sy-ry)*us;
+        if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+      }
+      ctx.closePath();
+      ctx.fillStyle='hsl('+Math.round(250+110*sec/n)%360+',75%,'+(up?60:68)+'%)';
+      ctx.fill();ctx.shadowColor='transparent';ctx.strokeStyle=bg;ctx.stroke();
+      ctx.shadowColor='rgba(40,40,100,.25)';
+    }
+    ctx.shadowColor='transparent';
+    ctx.fillStyle=tx;ctx.font='800 15px Nunito,system-ui,sans-serif';ctx.textAlign='center';
+    if(t<0.02&&u===0){
+      ctx.strokeStyle=tx;ctx.lineWidth=2;ctx.setLineDash([5,4]);
+      ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+R,cy);ctx.stroke();ctx.setLineDash([]);
+      ctx.beginPath();ctx.arc(cx,cy,3.5,0,7);ctx.fill();
+      ctx.fillText('r',cx+R/2,cy-8);
+      ctx.fillStyle=mu;ctx.fillText('Keliling = 2πr',cx,H-10);
+    }
+    if(en?u>0.98:t>0.98){
+      var lx=en?xL:xA,rr=en?xL+P*R:xA+n*R*tn,yb=yT+R+22;
+      ctx.strokeStyle=tx;ctx.lineWidth=1.8;
+      ctx.beginPath();ctx.moveTo(lx,yb);ctx.lineTo(rr,yb);
+      ctx.moveTo(lx,yb-5);ctx.lineTo(lx,yb+5);ctx.moveTo(rr,yb-5);ctx.lineTo(rr,yb+5);
+      ctx.moveTo(lx-16,yT);ctx.lineTo(lx-16,yT+R);
+      ctx.moveTo(lx-21,yT);ctx.lineTo(lx-11,yT);ctx.moveTo(lx-21,yT+R);ctx.lineTo(lx-11,yT+R);ctx.stroke();
+      ctx.fillText(en?'p = ½ keliling = πr':'p ≈ ½ keliling = πr',(lx+rr)/2,yb+22);
+      ctx.textAlign='right';ctx.fillText('l = r',lx-26,yT+R/2+5);
+    }
+  }
+
+  function info(){
+    var r=parseFloat($('r').value)||0,P=Math.PI,th=2*P/n;
+    var f=function(x){return (Math.round(x*100)/100).toLocaleString('id-ID')};
+    $('k').textContent=f(2*P*r);$('p').textContent=f(P*r);$('l').textContent=f(r);
+    $('L').textContent=f(P*r*r);$('sn').textContent=f(n*0.5*r*r*Math.sin(th));
+    $('nv').textContent=n;$('tv').textContent=Math.round(t*100)+'%';$('sv').textContent=Math.round(u*100)+'%';
+    var s1=t<0.03&&u===0,s3=en?u>=0.97:t>=1,s2=!s1&&!s3;
+    $('c3').textContent=en?'3 · Luruskan':'3 · Temukan rumus';
+    $('c1').className='chip'+(s1?' on':'');$('c2').className='chip'+(s2?' on':'');$('c3').className='chip'+(s3?' on':'');
+    $('big').className='big'+(s3?' on':'');
+    $('step').textContent=s1?'Lingkaran dibagi menjadi '+n+' juring sama besar. Satu juring dipotong menjadi dua bagian.'
+      :t<1?'Juring disusun berselang-seling, dan dua setengah juring diletakkan di ujung kiri dan kanan.'
+      :!en?'Susunan mendekati persegi panjang dengan panjang πr dan lebar r. Makin besar n, makin mirip. Coba perbesar n!'
+      :u<0.97?'Tepi masih bergerigi karena n kecil. Geser Luruskan tepi untuk membayangkan n sangat besar.'
+      :'Hasilnya persegi panjang dengan panjang πr dan lebar r. Coba perbesar n!';
+  }
+  function upd(){draw();info()}
+
+  function pp(){return t<1?t:1+u/2}
+  function play(){
+    cancelAnimationFrame(raf);
+    var pm=en?1.5:1,from=pp()>=pm?0:pp(),st=null;
+    $('play').textContent='⏸ Jeda';
+    (function f(ts){
+      if(!st)st=ts;
+      var p=Math.min(pm,from+(ts-st)/3000);
+      t=Math.min(1,p);u=Math.max(0,(p-1)*2);
+      $('t').value=Math.round(t*100);$('sl').value=Math.round(u*100);upd();
+      if(p<pm)raf=requestAnimationFrame(f);else $('play').textContent='▶ Putar animasi';
+    })(performance.now());
+  }
+  function stop(){cancelAnimationFrame(raf);raf=null;$('play').textContent='▶ Putar animasi'}
+
+
+
+  $('play').onclick=function(){if($('play').textContent.indexOf('Jeda')>-1)stop();else play()};
+  $('ls').onchange=function(){stop();en=this.checked;if(!en){u=0;$('sl').value=0}$('slc').className=en?'ctl':'ctl off';upd()};
+  $('reset').onclick=function(){stop();t=0;u=0;$('t').value=0;$('sl').value=0;upd()};
+  $('n').oninput=function(){n=+this.value;upd()};
+  $('t').oninput=function(){stop();t=this.value/100;if(t<1&&u>0){u=0;$('sl').value=0}upd()};
+  $('sl').oninput=function(){stop();u=this.value/100;if(u>0&&t<1){t=1;$('t').value=100}upd()};
+  $('r').oninput=info;
+  document.querySelectorAll('button[data-n]').forEach(function(b){
+    b.onclick=function(){n=+b.dataset.n;$('n').value=n;upd()};
+  });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',upd);
+  window.addEventListener('resize',function(){size();draw()});
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function idle(ts){if(!still&&t<0.03&&!raf){rot=ts*0.0004;draw()}requestAnimationFrame(idle)})(0);
+  upd();
+})();
+</script>
+</body>
+</html>
