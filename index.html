@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pembuktian Luas Lingkaran</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Baloo+2:wght@800&display=swap">
 <style>
 :root{--bg:#f3f5fb;--card:#fff;--text:#1e2340;--muted:#667090;--line:#e3e7f3;--acc:#6d5efc;--acc2:#14b8a6;--grid:#d9def0;--sh:0 10px 30px rgba(60,70,140,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1020;--card:#171a31;--text:#eceefc;--muted:#9aa2c8;--line:#2a2f52;--acc:#8b7dff;--acc2:#2dd4bf;--grid:#262b4d;--sh:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}}
@@ -26,7 +26,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Nunito,system-u
 @keyframes glow{0%,100%{box-shadow:0 0 0 rgba(109,94,252,0)}50%{box-shadow:0 0 28px rgba(109,94,252,.5)}}
 .wrap{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.hero,.bg i,.sym,.big.on{animation:none!important}}
-.hero h1{margin:0;font-size:clamp(1.6rem,5vw,2.4rem);font-weight:800}
+.hero h1{margin:0;font-size:clamp(2.1rem,9vw,3.4rem);line-height:1.15}
 .hero p{margin:6px auto 0;max-width:600px;opacity:.92}
 .pill{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 14px;font-size:.8rem;font-weight:600;margin-bottom:10px}
 .wrap{max-width:980px;margin:-48px auto 0;padding:0 14px 40px}
@@ -59,10 +59,52 @@ ol li::before{content:counter(n);position:absolute;left:0;top:2px;width:28px;hei
 .tg{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer;padding:6px 4px}
 .tg input{width:20px;height:20px;accent-color:var(--acc)}
 .off{display:none}
+.wd{display:inline-block;white-space:nowrap}
+.lt{display:inline-block;font-family:'Baloo 2','Fredoka',system-ui,sans-serif;font-weight:800;background:linear-gradient(180deg,hsl(var(--h) 100% 85%),hsl(var(--h) 95% 56%));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:3px #fff;paint-order:stroke fill;filter:drop-shadow(0 4px 0 rgba(0,0,0,.2));animation:ltr 4s ease-in-out infinite}
+@keyframes ltr{0%,20%,100%{transform:scale(1) translateY(0)}7%{transform:scale(1.5) translateY(-8px)}}
+.hist{display:flex;gap:12px;align-items:center}
+.av{width:110px;flex:none}
+.bub{background:var(--bg);border-radius:14px;padding:10px 12px}
+.bob{animation:bob2 2.4s ease-in-out infinite}
+@keyframes bob2{50%{transform:translateY(-5px)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:bl 4s infinite}
+@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.lt,.bob,.blink{animation:none!important}}
+[data-s]{display:none}
+body[data-view=bukti] [data-s~=bukti],body[data-view=tampil] [data-s~=tampil],body[data-view=nyata] [data-s~=nyata],body[data-view=materi] [data-s~=materi],body[data-view=sejarah] [data-s~=sejarah],body[data-view=game] [data-s~=game]{display:block}
+body[data-view=bukti] .grid[data-s~=bukti]{display:grid}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);margin-bottom:14px}
+.nav button{flex:0 0 auto;white-space:nowrap}
+details{background:var(--bg);border-radius:12px;padding:10px 12px;margin-bottom:8px;border-left:4px solid var(--acc2)}
+summary{font-weight:700;cursor:pointer}
+details p{margin:8px 0 0}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px;font-weight:700}
+.chain span{padding:6px 10px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:.85rem}
+@keyframes dash{to{stroke-dashoffset:-24}}
+button.on{border-color:var(--acc);background:rgba(109,94,252,.15)}
+.tg input[type=color]{width:44px;height:30px;padding:0;border:0;background:none}
+.pn{display:none}.pn.on{display:block}
+.pn svg{width:100%;max-height:230px;background:var(--bg);border-radius:14px;margin-bottom:8px}
+.pn .ctl{margin:8px 0}
+#pc1,#pc2,#spc,#kc{transition:r .35s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rip{from{transform:scale(.2);opacity:.9}to{transform:scale(1);opacity:0}}
+@keyframes bob{50%{transform:translateY(-8px) scale(1.06)}}
+.spin{transform-origin:130px 110px;animation:spin 3s linear infinite}
+.rip{transform-origin:130px 110px;animation:rip 3s ease-out infinite}
+.gtop{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700}
+.bar{height:8px;background:var(--line);border-radius:9px;margin:8px 0;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.ge{font-size:72px;text-align:center;animation:bob 2s ease-in-out infinite;line-height:1.2}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{padding:14px 8px}
+.opt.good{background:#22c55e;color:#fff;border-color:#22c55e}
+.opt.bad{background:#ef4444;color:#fff;border-color:#ef4444}
+@media (prefers-reduced-motion:reduce){.spin,.rip,.ge{animation:none!important}}
 .note{font-size:.88rem;color:var(--muted);margin:4px 0 0}
 </style>
 </head>
-<body>
+<body data-view="bukti">
 <div class="bg"><i></i><i></i><i></i></div>
 <div class="hero">
   <span class="sym" style="left:6%;font-size:34px;animation-duration:9s">π</span>
@@ -71,11 +113,12 @@ ol li::before{content:counter(n);position:absolute;left:0;top:2px;width:28px;hei
   <span class="sym" style="left:68%;font-size:34px;animation-duration:13s;animation-delay:-2s">∠</span>
   <span class="sym" style="left:88%;font-size:28px;animation-duration:11s;animation-delay:-9s">○</span>
   <span class="pill">Media Pembelajaran Matematika</span>
-  <h1>Pembuktian Luas Lingkaran</h1>
+  <h1 id="ttl" aria-label="Pembuktian Luas Lingkaran"></h1>
   <p>Potong lingkaran menjadi banyak juring, susun, dan temukan sendiri mengapa luasnya πr².</p>
 </div>
 <div class="wrap">
-  <div class="card">
+  <div class="nav" id="nav"><button data-v="bukti" class="on">📐 Pembuktian</button><button data-v="tampil">🎨 Tampilan</button><button data-v="nyata">🌍 Dunia Nyata</button><button data-v="materi">🔗 Materi Terkait</button><button data-v="sejarah">📜 Sejarah</button><button data-v="game">🎮 Game</button></div>
+  <div class="card" data-s="bukti tampil">
     <div class="stage"><canvas id="cv"></canvas></div>
     <div class="chips"><div class="chip" id="c1">1 · Potong</div><div class="chip" id="c2">2 · Susun</div><div class="chip" id="c3">3 · Luruskan</div></div>
     <div class="step" id="step"></div>
@@ -89,18 +132,30 @@ ol li::before{content:counter(n);position:absolute;left:0;top:2px;width:28px;hei
       <button class="pri" id="play">▶ Putar animasi</button>
       <button id="reset">↺ Ulang</button>
       <label class="tg"><input type="checkbox" id="ls" checked> Fitur luruskan tepi</label>
+      <button data-shape="rect" class="on">▭ Persegi panjang</button><button data-shape="jajar">▱ Jajar genjang</button>
       <button data-n="8">n = 8</button><button data-n="16">n = 16</button><button data-n="36">n = 36</button><button data-n="72">n = 72</button>
     </div>
   </div>
 
-  <div class="grid">
+  <div class="card" data-s="tampil">
+    <h2>🎨 Personalisasi</h2>
+    <div class="ctl"><label>Ukuran lingkaran <b id="zv">100%</b></label><input type="range" id="z" min="40" max="110" value="100"></div>
+    <p class="note" style="margin:12px 0 6px"><b>Skin lingkaran</b></p>
+    <div class="row" style="margin:0"><button data-skin="warna" class="on">🎨 Warna</button><button data-skin="pizza">🍕 Pizza</button><button data-skin="semangka">🍉 Semangka</button><button data-skin="jeruk">🍊 Jeruk</button><button data-skin="ufo">🛸 UFO</button><button data-skin="roda">🛞 Roda</button><button data-skin="kaset">📼 Kaset</button><button data-skin="target">🎯 Bull's eye</button><button data-skin="koin">🪙 Koin</button><button data-skin="bumi">🌍 Bumi</button><button data-skin="mars">🔴 Mars</button><button data-skin="jupiter">🟤 Jupiter</button><button data-skin="saturnus">🪐 Saturnus</button><button data-skin="bulan">🌕 Bulan</button><button data-skin="matahari">☀️ Matahari</button><button data-skin="jam">🕒 Jam</button><button data-skin="basket">🏀 Basket</button></div>
+    <p class="note" style="margin:12px 0 6px"><b>Warna juring</b> (untuk skin Warna): pilih paket atau atur sendiri lewat roda warna</p>
+    <div class="row" id="pal" style="margin:0"></div>
+    <div class="row"><label class="tg">Warna 1 <input type="color" id="c1i" value="#6d5efc"></label><label class="tg">Warna 2 <input type="color" id="c2i" value="#f2a33a"></label></div>
+    <p class="note" style="margin:12px 0 6px"><b>Suara</b></p>
+    <div class="row" style="margin:0"><label class="tg"><input type="checkbox" id="snd" checked> Efek suara</label><div class="ctl"><label>Volume <b id="vv">50%</b></label><input type="range" id="vol" min="0" max="100" value="50"></div></div>
+  </div>
+  <div class="grid" data-s="bukti">
     <div class="card">
       <h2>🧮 Hitung bersama</h2>
       <div class="row" style="margin:0 0 10px"><label for="r"><b>Jari-jari r =</b></label><input type="number" id="r" value="7" min="1" max="100" step="1"><span>cm</span></div>
       <div class="f">Keliling: K = 2πr = <span id="k"></span> cm</div>
-      <div class="f">Panjang: p = ½K = πr = <span id="p"></span> cm</div>
-      <div class="f">Lebar: l = r = <span id="l"></span> cm</div>
-      <div class="f">Luas = p × l = πr² = <span id="L"></span> cm²</div>
+      <div class="f"><span id="lp">Panjang: p</span> = ½K = πr = <span id="p"></span> cm</div>
+      <div class="f"><span id="ll">Lebar: l</span> = r = <span id="l"></span> cm</div>
+      <div class="f">Luas = <span id="lx">p × l</span> = πr² = <span id="L"></span> cm²</div>
       <div class="f">Jumlah luas n juring ≈ <span id="sn"></span> cm²</div>
       <p class="note">Makin besar n, jumlah luas juring makin mendekati πr².</p>
     </div>
@@ -116,7 +171,74 @@ ol li::before{content:counter(n);position:absolute;left:0;top:2px;width:28px;hei
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" data-s="nyata">
+    <h2>🌍 Luas lingkaran di kehidupan nyata</h2>
+    <p class="note" style="margin:0 0 10px">Kesalahan kecil pada rumus berarti uang, tenaga, dan keselamatan: salah ukuran pipa, salah beli ubin, atau salah menaksir jangkauan sinyal. Coba setiap contoh di bawah.</p>
+    <div class="row" style="margin:0 0 10px"><button data-tab="pizza" class="on">🍕 Pizza hemat</button><button data-tab="siram">💦 Penyiram taman</button><button data-tab="kolam">⛲ Kolam &amp; ubin</button></div>
+    <div class="pn on" id="pn-pizza">
+      <svg viewBox="0 0 420 210"><circle id="pc1" cx="110" cy="105" r="48" fill="#f7c948" stroke="#c8823a" stroke-width="6"/><circle id="pc2" cx="300" cy="105" r="72" fill="#f7c948" stroke="#c8823a" stroke-width="6"/><text x="110" y="110" text-anchor="middle" font-weight="800" fill="#7a3e10">A</text><text x="300" y="110" text-anchor="middle" font-weight="800" fill="#7a3e10">B</text></svg>
+      <div class="ctl"><label>Diameter pizza A <b><span id="d1v">20</span> cm</b></label><input type="range" id="d1" min="10" max="40" value="20"></div>
+      <div class="ctl"><label>Diameter pizza B <b><span id="d2v">30</span> cm</b></label><input type="range" id="d2" min="10" max="40" value="30"></div>
+      <div class="row" style="margin:0 0 8px"><label>Harga A Rp <input type="number" id="p1" value="40000" step="1000"></label><label>Harga B Rp <input type="number" id="p2" value="75000" step="1000"></label></div>
+      <div class="f" id="pz"></div>
+      <p class="note">Pizza berdiameter 2 kali lebih besar luasnya 4 kali lebih besar, bukan 2 kali. Karena itu pizza besar sering lebih hemat.</p>
+    </div>
+    <div class="pn" id="pn-siram">
+      <svg viewBox="0 0 260 220"><rect width="260" height="220" fill="#bbf7d0" opacity=".5"/><circle id="spc" cx="130" cy="110" r="48" fill="#38bdf8" fill-opacity=".3" stroke="#0ea5e9" stroke-width="2"/><line id="spl" class="spin" x1="130" y1="110" x2="178" y2="110" stroke="#0284c7" stroke-width="4" stroke-dasharray="5 6"/><circle cx="130" cy="110" r="6" fill="#0369a1"/></svg>
+      <div class="ctl"><label>Jangkauan semprotan r <b><span id="srv">4</span> m</b></label><input type="range" id="sr" min="1" max="8" value="4"></div>
+      <div class="f" id="sz"></div>
+      <p class="note">Penyiram putar menyiram daerah berbentuk lingkaran. Luasnya menentukan berapa penyiram yang dibutuhkan untuk sebuah lahan.</p>
+    </div>
+    <div class="pn" id="pn-kolam">
+      <svg viewBox="0 0 260 220"><rect width="260" height="220" fill="#e7e5e4" opacity=".6"/><circle id="kc" cx="130" cy="110" r="72" fill="#38bdf8" stroke="#0ea5e9" stroke-width="5"/><circle id="kq1" class="rip" cx="130" cy="110" r="72" fill="none" stroke="#fff" stroke-width="3"/><circle id="kq2" class="rip" style="animation-delay:-1.5s" cx="130" cy="110" r="72" fill="none" stroke="#fff" stroke-width="3"/></svg>
+      <div class="ctl"><label>Jari-jari kolam r <b><span id="krv">4</span> m</b></label><input type="range" id="kr" min="1" max="5" step="0.5" value="4"></div>
+      <div class="f" id="kl"></div>
+      <p class="note">Luas dipakai untuk menghitung ubin, cat, atau tanah. Keliling dipakai untuk pagar atau lampu hias.</p>
+    </div>
+    <p class="note" style="margin-top:10px">Contoh lain: jangkauan sinyal WiFi dan menara pemancar, lampu sorot, lapangan melingkar, taman bundar, roda kendaraan, tutup panci dan piring, serta lahan irigasi putar (center pivot) di pertanian.</p>
+  </div>
+
+  <div class="card" data-s="sejarah">
+    <h2>📜 Sejarah lingkaran dan luas lingkaran</h2>
+    <div class="row" id="fgb" style="margin:0 0 10px"></div>
+    <div class="hist"><div class="av" id="av"></div><div class="bub"><b id="fn"></b> <span class="note" id="fe"></span><p id="ft" style="margin:6px 0 0"></p></div></div>
+    <p class="note">Ilustrasi tokoh bersifat imajinatif, bukan potret asli.</p>
+    <h2 style="margin-top:16px">🔄 Cara Archimedes mengepung π</h2>
+    <svg viewBox="0 0 220 220" style="max-width:260px;display:block;margin:auto;background:var(--bg);border-radius:14px"><circle cx="110" cy="110" r="90" fill="none" style="stroke:var(--text)" stroke-width="2"/><polygon id="hp2" fill="#f59e0b" fill-opacity=".15" stroke="#f59e0b" stroke-width="1.5"/><polygon id="hp1" fill="#6d5efc" fill-opacity=".25" stroke="#6d5efc" stroke-width="1.5"/></svg>
+    <div class="f" id="hr" style="margin-top:10px"></div>
+    <p class="note">Segi banyak di dalam (ungu) memberi batas bawah dan di luar (oranye) memberi batas atas. Makin banyak sisinya, makin sempit jepitan untuk π, dan luas segi banyak makin dekat ke luas lingkaran.</p>
+    <h2 style="margin-top:16px">⏳ Garis waktu</h2>
+    <details open><summary>🏺 ±1900–1600 SM · Babilonia</summary><p>Lempeng tanah liat memakai π ≈ 3 atau 25/8 (3,125) untuk menghitung keliling dan luas lingkaran.</p></details>
+    <details><summary>📜 ±1650 SM · Mesir (Papirus Rhind)</summary><p>Juru tulis Ahmes menulis aturan: luas lingkaran sama dengan luas persegi yang sisinya 8/9 diameter. Ini setara π ≈ 3,16.</p></details>
+    <details><summary>🏛️ ±300 SM · Euclid</summary><p>Dalam buku Elements, ia membuktikan bahwa luas dua lingkaran berbanding sebagai kuadrat diameternya. Jadi luas sebanding dengan r².</p></details>
+    <details><summary>🧓 ±250 SM · Archimedes</summary><p>Dalam karyanya tentang pengukuran lingkaran, ia membuktikan luas lingkaran = luas segitiga siku-siku dengan alas keliling dan tinggi jari-jari, yaitu ½ × K × r. Dengan segi-96 ia mendapat 3 10/71 &lt; π &lt; 3 1/7.</p></details>
+    <details><summary>🇨🇳 263 M · Liu Hui</summary><p>Memakai segi banyak hingga 3.072 sisi dan mendapat π ≈ 3,1416. Gagasan memotong lalu menyusun ulang bagian kecil sejalan dengan animasi di halaman ini.</p></details>
+    <details><summary>🇨🇳 ±480 M · Zu Chongzhi</summary><p>Menaksir 3,1415926 &lt; π &lt; 3,1415927 dan memperkenalkan pecahan 355/113, ketelitian yang bertahan hampir seribu tahun.</p></details>
+    <details><summary>🕌 1424 · Jamshid al-Kashi</summary><p>Astronom di Samarkand ini menghitung π hingga 16 angka desimal.</p></details>
+    <details><summary>🇳🇱 1610 · Ludolph van Ceulen</summary><p>Menghitung π hingga 35 angka, sehingga π pernah disebut bilangan Ludolph.</p></details>
+    <details><summary>✍️ 1706 dan 1737 · Simbol π</summary><p>William Jones memakai huruf Yunani π untuk bilangan ini pada 1706, dan Leonhard Euler mempopulerkannya.</p></details>
+    <details><summary>🧮 1882 · Lindemann</summary><p>Terbukti bahwa π transenden, sehingga mustahil membuat persegi yang luasnya sama dengan sebuah lingkaran hanya dengan jangka dan penggaris (masalah kuadratur lingkaran).</p></details>
+    <details><summary>💻 Kini</summary><p>Komputer sudah menghitung π hingga triliunan angka. Tanggal 14 Maret (3/14) dirayakan sebagai Hari Pi.</p></details>
+  </div>
+  <div class="card" data-s="materi">
+    <h2>🔗 Materi yang bergantung pada luas lingkaran</h2>
+    <div class="chain"><span>Luas lingkaran</span>→<span>Juring &amp; tembereng</span>→<span>Volume bangun ruang</span>→<span>Kalkulus</span></div>
+    <details open><summary>⭕ Juring, busur, dan tembereng</summary><p>Luas juring = (θ/360°) × πr². Luas tembereng = luas juring − luas segitiga. Keduanya langsung memakai πr².</p></details>
+    <details><summary>🥫 Tabung, kerucut, dan bola</summary><p>Alas tabung dan kerucut berbentuk lingkaran: V tabung = πr²t, V kerucut = ⅓πr²t. Luas permukaan tabung memakai 2πr² untuk tutup dan alas. Volume bola (4/3 πr³) diturunkan dari luas penampang lingkaran.</p></details>
+    <details><summary>📊 Statistika: diagram lingkaran</summary><p>Sudut tiap sektor = proporsi data × 360°, dan luas sektor sebanding dengan banyak data. Probabilitas geometri juga memakai perbandingan luas.</p></details>
+    <details><summary>📐 Geometri koordinat dan trigonometri</summary><p>Persamaan lingkaran x² + y² = r² dan lingkaran satuan (r = 1) menjadi dasar sin, cos, dan radian. Besar satu radian berasal dari panjang busur dibanding jari-jari.</p></details>
+    <details><summary>∫ Kalkulus</summary><p>Ide memotong lingkaran menjadi juring tipis di halaman ini adalah cikal bakal integral. Luas lingkaran dapat dihitung dengan ∫ 2√(r² − x²) dx dari −r sampai r, dan Archimedes memakai ide serupa dengan limit.</p></details>
+    <details><summary>⚙️ Fisika dan teknik</summary><p>Tekanan P = F/A dengan A luas penampang piston bundar. Debit air = luas penampang pipa × kecepatan. Hambatan kawat bergantung pada luas penampang lingkaran kawat.</p></details>
+    <p class="note">Jika πr² belum kuat, materi-materi di atas akan terasa sulit. Jadi menguasainya sekarang menghemat banyak waktu nanti.</p>
+  </div>
+  <div class="card" data-s="game">
+    <h2>🎮 Mode permainan: Tantangan Kilat</h2>
+    <div class="gtop"><span>Soal <b id="gq">0</b>/10</span><span>Skor <b id="gs">0</b></span><span>🔥 Beruntun <b id="gk">0</b></span><span>🏆 Rekor <b id="gh">0</b></span></div>
+    <div class="bar"><i id="gb"></i></div>
+    <div id="gbody"></div>
+  </div>
+
+  <div class="card" data-s="bukti">
     <h2>💭 Pertanyaan refleksi</h2>
     <ol>
       <li>Apa yang terjadi pada tepi atas dan bawah susunan ketika n semakin besar?</li>
@@ -132,7 +254,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:2px;width:28px;hei
   var W=900,H=340,dpr=Math.min(window.devicePixelRatio||1,2);
   function size(){W=Math.max(280,Math.round(cv.parentNode.clientWidth));H=W<560?Math.round(W*0.66):340;cv.style.aspectRatio='auto';cv.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr}
   size();
-  var n=4,t=0,u=0,raf=null,rot=0,en=true;
+  var n=4,t=0,u=0,raf=null,rot=0,en=true,rect=true,tp=0,pu=0,zoom=1,skin='warna',c1='#6d5efc',c2='#f2a33a',rb=true,snd=true,vol=.5,m1=false,AC=null;
   var $=function(i){return document.getElementById(i)};
   function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
   function sm(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
@@ -140,35 +262,36 @@ ol li::before{content:counter(n);position:absolute;left:0;top:2px;width:28px;hei
   function draw(){
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
     var P=Math.PI,th=2*P/n,al=th/2,tn=Math.tan(al);
-    var R=Math.min(125,(W-110)/(n*tn),(H-50)/2.1),cx=W/2,cy=H/2,yT=cy-R/2;
-    var xA=cx-n*R*tn/2,xL=cx-P*R/2,sw=P*R/n,M=14;
+    var R=Math.min(125,(W-110)/Math.max(n*tn,P+.45),(H-50)/2.1)*zoom,cx=W/2,cy=H/2,yT=cy-R/2;
+    var np=rect?n+1:n,sh=rect?0:R*0.4,xA=cx-(np-1)*R*tn/2,xL=cx-(P*R+sh)/2,sw=P*R/n,M=14;
     var bg=css('--card'),tx=css('--text'),mu=css('--muted');
-    var us=sm(u),rt=rot*(1-sm(t*40)),lw=n>40?0.5:1.4;
+    var us=sm(u),rt=rot*(1-sm(t*40)),lw=n>40?0.5:1.4;if(skin!=='warna')IM=getIM(R);
     ctx.lineJoin='round';ctx.lineWidth=lw;
-    if(en&&t>0.98&&us<0.98){ctx.strokeStyle=mu;ctx.lineWidth=1;ctx.setLineDash([6,5]);ctx.strokeRect(xL,yT,P*R,R);ctx.setLineDash([]);ctx.lineWidth=lw}
+    if(en&&t>0.98&&us<0.98){ctx.strokeStyle=mu;ctx.lineWidth=1;ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(xL,yT+R);ctx.lineTo(xL+P*R,yT+R);ctx.lineTo(xL+P*R+sh,yT);ctx.lineTo(xL+sh,yT);ctx.closePath();ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=lw}
     ctx.shadowColor='rgba(40,40,100,.25)';ctx.shadowBlur=(n<=24&&us<0.5)?8:0;ctx.shadowOffsetY=2;
-    for(var j=0;j<=n;j++){
-      var half=(j===0||j===n),sec=half?0:j,w=half?al/2:al;
+    for(var j=0;j<np;j++){
+      var half=rect&&(j===0||j===n),sec=half?0:j,w=half?al/2:al;
       var c0=-P/2+(sec+0.5)*th+rt,up=j%2===0,T=up?P/2:-P/2;
-      if(j===0){c0-=al/2;T=P/2-al/2}
-      if(j===n){c0+=al/2;T=P/2+al/2}
+      if(half&&j===0){c0-=al/2;T=P/2-al/2}
+      if(half&&j===n){c0+=al/2;T=P/2+al/2}
       var d=((T-c0+P)%(2*P)+2*P)%(2*P)-P;
       var e=sm(t*1.5-0.5*j/(n+1));
       var ax=cx+(xA+j*R*tn-cx)*e,ay=cy+((up?yT:yT+R)-cy)*e,c=c0+d*e;
-      var wd=half?sw/2:sw,l=j===0?xL:(j===n?xL+P*R-wd:xL+sw/2+(j-1)*sw);
+      var wd=half?sw/2:sw,l=!rect?xL+j*sw:(j===0?xL:(j===n?xL+P*R-wd:xL+sw/2+(j-1)*sw));
       ctx.beginPath();
       for(var i=0;i<M+3;i++){
         var rx=ax,ry=ay,sx,sy,k=i-1;
         if(i>0&&i<M+2){var an=c-w+2*w*k/M;rx=ax+R*Math.cos(an);ry=ay+R*Math.sin(an)}
-        if(i===0){sx=up?l+wd:l;sy=up?yT:yT+R}
-        else if(i===M+2){sx=up?l:l+wd;sy=up?yT:yT+R}
-        else{sx=up?l+wd-wd*k/M:l+wd*k/M;sy=up?yT+R:yT}
+        if(i===0){sx=up?l+wd+sh:l;sy=up?yT:yT+R}
+        else if(i===M+2){sx=up?l+sh:l+wd;sy=up?yT:yT+R}
+        else{sx=up?l+wd-wd*k/M:l+sh+wd*k/M;sy=up?yT+R:yT}
         var px=rx+(sx-rx)*us,py=ry+(sy-ry)*us;
         if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
       }
       ctx.closePath();
-      ctx.fillStyle='hsl('+Math.round(250+110*sec/n)%360+',75%,'+(up?60:68)+'%)';
-      ctx.fill();ctx.shadowColor='transparent';ctx.strokeStyle=bg;ctx.stroke();
+      ctx.fillStyle=fillC(sec,up);
+      ctx.fill();ctx.shadowColor='transparent';if(skin!=='warna'&&us<0.98){ctx.save();ctx.clip();ctx.globalAlpha=1-us;ctx.translate(ax,ay);ctx.rotate(c-c0+rt);ctx.drawImage(IM,-R,-R,2*R,2*R);ctx.restore()}ctx.strokeStyle=bg;ctx.stroke();
+      
       ctx.shadowColor='rgba(40,40,100,.25)';
     }
     ctx.shadowColor='transparent';
@@ -177,18 +300,18 @@ ol li::before{content:counter(n);position:absolute;left:0;top:2px;width:28px;hei
       ctx.strokeStyle=tx;ctx.lineWidth=2;ctx.setLineDash([5,4]);
       ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+R,cy);ctx.stroke();ctx.setLineDash([]);
       ctx.beginPath();ctx.arc(cx,cy,3.5,0,7);ctx.fill();
-      ctx.fillText('r',cx+R/2,cy-8);
+      ctx.fillStyle=bg;ctx.beginPath();ctx.arc(cx+R/2,cy-13,11,0,7);ctx.fill();ctx.fillStyle=tx;ctx.fillText('r',cx+R/2,cy-8);
       ctx.fillStyle=mu;ctx.fillText('Keliling = 2πr',cx,H-10);
     }
     if(en?u>0.98:t>0.98){
-      var lx=en?xL:xA,rr=en?xL+P*R:xA+n*R*tn,yb=yT+R+22;
+      var sa=R*Math.sin(al),lx=en?xL:(rect?xA:xA-sa),rr=en?xL+P*R:(rect?xA+(np-1)*R*tn:xA+(np-1)*R*tn+sa),yb=yT+R+26,nm=rect?['p','l']:['a','t'];
       ctx.strokeStyle=tx;ctx.lineWidth=1.8;
       ctx.beginPath();ctx.moveTo(lx,yb);ctx.lineTo(rr,yb);
       ctx.moveTo(lx,yb-5);ctx.lineTo(lx,yb+5);ctx.moveTo(rr,yb-5);ctx.lineTo(rr,yb+5);
-      ctx.moveTo(lx-16,yT);ctx.lineTo(lx-16,yT+R);
-      ctx.moveTo(lx-21,yT);ctx.lineTo(lx-11,yT);ctx.moveTo(lx-21,yT+R);ctx.lineTo(lx-11,yT+R);ctx.stroke();
-      ctx.fillText(en?'p = ½ keliling = πr':'p ≈ ½ keliling = πr',(lx+rr)/2,yb+22);
-      ctx.textAlign='right';ctx.fillText('l = r',lx-26,yT+R/2+5);
+      ctx.moveTo(lx-14,yT);ctx.lineTo(lx-14,yT+R);
+      ctx.moveTo(lx-19,yT);ctx.lineTo(lx-9,yT);ctx.moveTo(lx-19,yT+R);ctx.lineTo(lx-9,yT+R);ctx.stroke();
+      ctx.fillText(nm[0]+(en?' = ½ keliling = πr':' ≈ ½ keliling = πr'),(lx+rr)/2,yb+22);
+      ctx.save();ctx.translate(lx-30,yT+R/2);ctx.rotate(-Math.PI/2);ctx.fillText(nm[1]+' = r',0,0);ctx.restore();
     }
   }
 
@@ -201,26 +324,27 @@ ol li::before{content:counter(n);position:absolute;left:0;top:2px;width:28px;hei
     var s1=t<0.03&&u===0,s3=en?u>=0.97:t>=1,s2=!s1&&!s3;
     $('c3').textContent=en?'3 · Luruskan':'3 · Temukan rumus';
     $('c1').className='chip'+(s1?' on':'');$('c2').className='chip'+(s2?' on':'');$('c3').className='chip'+(s3?' on':'');
-    $('big').className='big'+(s3?' on':'');
-    $('step').textContent=s1?'Lingkaran dibagi menjadi '+n+' juring sama besar. Satu juring dipotong menjadi dua bagian.'
-      :t<1?'Juring disusun berselang-seling, dan dua setengah juring diletakkan di ujung kiri dan kanan.'
-      :!en?'Susunan mendekati persegi panjang dengan panjang πr dan lebar r. Makin besar n, makin mirip. Coba perbesar n!'
+    $('big').className='big'+(s3?' on':'');$('big').textContent=rect?'L = p × l = πr × r = πr²':'L = a × t = πr × r = πr²';
+    $('lp').textContent=rect?'Panjang: p':'Alas: a';$('ll').textContent=rect?'Lebar: l':'Tinggi: t';$('lx').textContent=rect?'p × l':'a × t';
+    $('step').textContent=s1?'Lingkaran dibagi menjadi '+n+' juring sama besar.'+(rect?' Satu juring dipotong menjadi dua bagian.':'')
+      :t<1?'Juring disusun berselang-seling'+(rect?', dan dua setengah juring diletakkan di ujung kiri dan kanan.':' sehingga membentuk jajar genjang.')
+      :!en?'Susunan mendekati '+(rect?'persegi panjang dengan panjang πr dan lebar r':'jajar genjang dengan alas πr dan tinggi r')+'. Makin besar n, makin mirip. Coba perbesar n!'
       :u<0.97?'Tepi masih bergerigi karena n kecil. Geser Luruskan tepi untuk membayangkan n sangat besar.'
-      :'Hasilnya persegi panjang dengan panjang πr dan lebar r. Coba perbesar n!';
+      :'Hasilnya '+(rect?'persegi panjang dengan panjang πr dan lebar r':'jajar genjang dengan alas πr dan tinggi r')+'. Coba perbesar n!';
   }
-  function upd(){draw();info()}
+  function upd(){tr();draw();info()}
 
   function pp(){return t<1?t:1+u/2}
   function play(){
     cancelAnimationFrame(raf);
     var pm=en?1.5:1,from=pp()>=pm?0:pp(),st=null;
-    $('play').textContent='⏸ Jeda';
+    $('play').textContent='⏸ Jeda';sfx('pop');m1=t>=1;
     (function f(ts){
       if(!st)st=ts;
       var p=Math.min(pm,from+(ts-st)/3000);
-      t=Math.min(1,p);u=Math.max(0,(p-1)*2);
+      t=Math.min(1,p);u=Math.max(0,(p-1)*2);if(t>=1&&!m1){m1=true;sfx('chime')}
       $('t').value=Math.round(t*100);$('sl').value=Math.round(u*100);upd();
-      if(p<pm)raf=requestAnimationFrame(f);else $('play').textContent='▶ Putar animasi';
+      if(p<pm)raf=requestAnimationFrame(f);else{$('play').textContent='▶ Putar animasi';sfx('win')}
     })(performance.now());
   }
   function stop(){cancelAnimationFrame(raf);raf=null;$('play').textContent='▶ Putar animasi'}
@@ -230,13 +354,220 @@ ol li::before{content:counter(n);position:absolute;left:0;top:2px;width:28px;hei
   $('play').onclick=function(){if($('play').textContent.indexOf('Jeda')>-1)stop();else play()};
   $('ls').onchange=function(){stop();en=this.checked;if(!en){u=0;$('sl').value=0}$('slc').className=en?'ctl':'ctl off';upd()};
   $('reset').onclick=function(){stop();t=0;u=0;$('t').value=0;$('sl').value=0;upd()};
-  $('n').oninput=function(){n=+this.value;upd()};
+  $('n').oninput=function(){n=+this.value;sfx('tick');upd()};
   $('t').oninput=function(){stop();t=this.value/100;if(t<1&&u>0){u=0;$('sl').value=0}upd()};
   $('sl').oninput=function(){stop();u=this.value/100;if(u>0&&t<1){t=1;$('t').value=100}upd()};
   $('r').oninput=info;
   document.querySelectorAll('button[data-n]').forEach(function(b){
-    b.onclick=function(){n=+b.dataset.n;$('n').value=n;upd()};
+    b.onclick=function(){n=+b.dataset.n;$('n').value=n;sfx('tick');upd()};
   });
+  
+  function fillC(sec,up){
+    if(SB[skin])return SB[skin];
+    if(skin==='pizza')return up?'#f7c948':'#f4bd35';
+    if(skin==='semangka')return up?'#f0476a':'#e63a5c';
+    if(skin==='jeruk')return up?'#ffa72b':'#ff9a12';
+    if(skin==='ufo')return up?'#a3afc0':'#8f9cb0';
+    if(skin==='roda')return up?'#e5e7eb':'#d9dde4';
+    if(skin==='kaset')return up?'#6b4a36':'#5e402e';
+    if(skin==='target')return up?'#f4ead2':'#222a35';
+    if(rb)return 'hsl('+Math.round(250+110*sec/n)%360+',75%,'+(up?60:68)+'%)';
+    return up?c1:c2;
+  }
+  function deco(ax,ay,c,w,R,al,up){
+    function P(d,a){return [ax+d*R*Math.cos(a),ay+d*R*Math.sin(a)]}
+    function band(a,b,col){ctx.beginPath();ctx.arc(ax,ay,(a+b)/2*R,c-w,c+w);ctx.lineWidth=(b-a)*R;ctx.strokeStyle=col;ctx.stroke()}
+    function dot(d,a,r,col){var p=P(d,a);ctx.beginPath();ctx.arc(p[0],p[1],r*R,0,7);ctx.fillStyle=col;ctx.fill()}
+    function ln(d0,d1,a,col,lw){var p=P(d0,a),q=P(d1,a);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.stroke()}
+    ctx.save();ctx.globalAlpha=al;
+    if(skin==='pizza'){band(.88,1,'#c8823a');dot(.5,c,.09,'#c0392b');dot(.72,c-w*.5,.055,'#c0392b');dot(.72,c+w*.5,.055,'#c0392b');dot(.3,c+w*.4,.04,'#2f9e44')}
+    else if(skin==='semangka'){band(.9,.95,'#eef8cc');band(.95,1,'#2e9e4f');dot(.35,c,.025,'#222');dot(.6,c-w*.45,.025,'#222');dot(.6,c+w*.45,.025,'#222');dot(.8,c,.02,'#222')}
+    else if(skin==='jeruk'){band(.93,1,'#ff8a00');ln(0,.93,c-w,'#ffe8b0',3);ln(0,.93,c+w,'#ffe8b0',3);ln(.15,.8,c,'#ffc861',2);ln(.2,.75,c-w*.5,'#ffc861',1.5);ln(.2,.75,c+w*.5,'#ffc861',1.5)}
+    else if(skin==='ufo'){band(.92,1,'#475569');band(0,.38,'#7ee8fa');dot(.8,c,.04,'#fde047');dot(.65,c-w*.5,.03,'#fb7185');dot(.65,c+w*.5,.03,'#fb7185')}
+    else if(skin==='roda'){band(.8,1,'#111827');band(.72,.8,'#9ca3af');ln(.12,.72,c,'#6b7280',3);band(0,.12,'#374151')}
+    else if(skin==='kaset'){band(.9,1,'#3b2a1f');band(.55,.6,'#8b6a52');band(0,.2,'#f3f4f6');dot(.14,c,.03,'#374151')}
+    else{band(0,.12,'#d62828');band(.45,.53,'#d62828');band(.85,.93,'#16a34a')}
+    ctx.restore();
+  }
+  function sfx(k,f){
+    if(!snd||vol<=0)return;
+    try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return}
+    var q={tick:[[700,.04,'square',0,.4]],pop:[[420,.08,'sine',0],[680,.1,'sine',.07]],chime:[[523,.18,'triangle',0],[659,.18,'triangle',.12],[784,.3,'triangle',.24]],win:[[523,.15,'triangle',0],[659,.15,'triangle',.12],[784,.15,'triangle',.24],[1047,.45,'triangle',.36]],ok:[[660,.1,'sine',0],[990,.2,'sine',.09]],bad:[[200,.28,'sawtooth',0,.5]],zip:[[300,.9,'sine',0,.8,1100]],swoosh:[[1200,.45,'sawtooth',0,.18,250]],land:[[f||440,.07,'triangle',0,.7]]}[k]||[];
+    q.forEach(function(x){var o=AC.createOscillator(),g=AC.createGain(),a=AC.currentTime+x[3],pk=Math.max(vol*(x[4]||1)*0.3,0.0002);
+      o.type=x[2];o.frequency.value=x[0];if(x[5]){o.frequency.setValueAtTime(x[0],a);o.frequency.exponentialRampToValueAtTime(x[5],a+x[1])}g.gain.setValueAtTime(0.0001,a);g.gain.exponentialRampToValueAtTime(pk,a+0.01);g.gain.exponentialRampToValueAtTime(0.0001,a+x[1]);
+      o.connect(g);g.connect(AC.destination);o.start(a);o.stop(a+x[1]+0.02)});
+  }
+  function mark(sel,el){document.querySelectorAll(sel).forEach(function(x){x.classList.toggle('on',x===el)})}
+  function fm(x){return (Math.round(x*100)/100).toLocaleString('id-ID')}
+
+  $('z').oninput=function(){zoom=this.value/100;$('zv').textContent=this.value+'%';draw()};
+  document.querySelectorAll('[data-skin]').forEach(function(b){b.onclick=function(){skin=b.dataset.skin;mark('[data-skin]',b);sfx('pop');draw();gIntro(true)}});
+  function toWarna(){skin='warna';rb=false;mark('[data-skin]',document.querySelector('[data-skin=warna]'))}
+  [['Pelangi',null],['Laut',['#2a7de1','#7cc4ff']],['Senja',['#ff6b6b','#ffd166']],['Hutan',['#2d9d5b','#b7e36b']],['Permen',['#ff5fa2','#a78bfa']],['Mono',['#334155','#94a3b8']]].forEach(function(p){
+    var b=document.createElement('button');b.textContent=p[0];
+    b.style.cssText=p[1]?'background:linear-gradient(90deg,'+p[1][0]+','+p[1][1]+');color:#fff;text-shadow:0 1px 2px #0007':'background:linear-gradient(90deg,#6d5efc,#14b8a6,#ec4899);color:#fff;text-shadow:0 1px 2px #0007';
+    b.onclick=function(){toWarna();if(p[1]){c1=p[1][0];c2=p[1][1];$('c1i').value=c1;$('c2i').value=c2}else rb=true;sfx('tick');draw()};
+    $('pal').appendChild(b)});
+  $('c1i').oninput=function(){toWarna();c1=this.value;draw()};
+  $('c2i').oninput=function(){toWarna();c2=this.value;draw()};
+  $('snd').onchange=function(){snd=this.checked;sfx('pop')};
+  $('vol').oninput=function(){vol=this.value/100;$('vv').textContent=this.value+'%';sfx('tick')};
+
+  function rl(){
+    var P=Math.PI,d1=+$('d1').value,d2=+$('d2').value,p1=+$('p1').value||1,p2=+$('p2').value||1;
+    $('d1v').textContent=d1;$('d2v').textContent=d2;$('pc1').setAttribute('r',d1*2.4);$('pc2').setAttribute('r',d2*2.4);
+    var a1=P*d1*d1/4,a2=P*d2*d2/4,h1=p1/a1*100,h2=p2/a2*100;
+    $('pz').innerHTML='Luas A = '+fm(a1)+' cm², luas B = '+fm(a2)+' cm² (B ≈ '+fm(a2/a1)+' × A).<br>Harga per 100 cm²: A Rp'+fm(h1)+', B Rp'+fm(h2)+'. <b>Lebih hemat: '+(h1<h2?'A':h2<h1?'B':'sama')+'</b>';
+    var r=+$('sr').value;$('srv').textContent=r;$('spc').setAttribute('r',r*12);$('spl').setAttribute('x2',130+r*12);
+    $('sz').innerHTML='Luas siraman = πr² = '+fm(P*r*r)+' m². Untuk lahan 100 m² dibutuhkan paling sedikit '+Math.ceil(100/(P*r*r))+' penyiram.';
+    var k=+$('kr').value;$('krv').textContent=fm(k);['kc','kq1','kq2'].forEach(function(i){$(i).setAttribute('r',k*18)});
+    $('kl').innerHTML='Luas permukaan = '+fm(P*k*k)+' m². Ubin 30×30 cm sekitar '+Math.ceil(P*k*k/0.09)+' buah. Pagar keliling = 2πr = '+fm(2*P*k)+' m.';
+  }
+  ['d1','d2','p1','p2','sr','kr'].forEach(function(i){$(i).oninput=function(){rl();sfx('tick')}});
+  NP();document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){mark('[data-tab]',b);document.querySelectorAll('.pn').forEach(function(x){x.classList.toggle('on',x.id==='pn-'+b.dataset.tab)});sfx('tick')}});
+  rl();
+
+  var G={q:0,sc:0,st:0,left:15,tm:null,a:0,hi:0,run:false};
+  try{G.hi=+localStorage.getItem('luasHi')||0}catch(e){}
+  function gE(){return {pizza:'🍕',semangka:'🍉',jeruk:'🍊',ufo:'🛸',roda:'🛞',kaset:'📼',target:'🎯',koin:'🪙',bumi:'🌍',mars:'🔴',jupiter:'🟤',saturnus:'🪐',bulan:'🌕',matahari:'☀️',jam:'🕒',basket:'🏀'}[skin]||'⭕'}
+  function gTick(){$('gb').style.width=(G.left/15*100)+'%';$('gq').textContent=G.q;$('gs').textContent=G.sc;$('gk').textContent=G.st;$('gh').textContent=G.hi}
+  function gIntro(soft){
+    if(soft&&G.run)return;
+    clearInterval(G.tm);G.run=false;G.q=0;G.sc=0;G.st=0;G.left=15;
+    $('gbody').innerHTML='<div class="ge">'+gE()+'</div><p style="text-align:center">Jawab 10 soal luas lingkaran secepat mungkin. Makin cepat dan makin beruntun, makin tinggi skor. Waktu tiap soal 15 detik.</p><div class="row" style="justify-content:center"><button class="pri" id="gst">▶ Mulai bermain</button></div>';
+    $('gst').onclick=function(){G.run=true;G.q=0;G.sc=0;G.st=0;gNext()};gTick();
+  }
+  function gNext(){
+    clearInterval(G.tm);
+    if(G.q>=10)return gEnd();
+    G.q++;
+    var di=Math.random()<.4,r=[3,4,5,6,7,8,10,12,14,15,20,21][Math.floor(Math.random()*12)],pi=r%7===0?22/7:3.14,v=di?2*r:r,a=pi*r*r;
+    var o=[a,2*pi*r,di?pi*v*v:2*pi*r*r,pi*r].filter(function(x,i,ar){return ar.findIndex(function(y){return Math.abs(y-x)<.01})===i});
+    while(o.length<4)o.push(a+o.length*7);
+    o.sort(function(){return Math.random()-.5});G.a=a;
+    var h='<div class="ge">'+gE()+'</div><p style="text-align:center;margin:4px 0 10px">Sebuah lingkaran memiliki '+(di?'diameter':'jari-jari')+' <b>'+v+' cm</b>. Berapa luasnya? <span class="note">(π = '+(r%7===0?'22/7':'3,14')+')</span></p><div class="opts">';
+    o.forEach(function(x){h+='<button class="opt" data-v="'+x+'">'+fm(x)+' cm²</button>'});
+    $('gbody').innerHTML=h+'</div><div id="gf" class="note" style="margin-top:8px;text-align:center;min-height:1.5em"></div>';
+    document.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){gAns(+b.dataset.v)}});
+    G.left=15;gTick();
+    G.tm=setInterval(function(){G.left-=0.1;gTick();if(G.left<=0)gAns(-1)},100);
+  }
+  function gAns(v){
+    clearInterval(G.tm);
+    var ok=Math.abs(v-G.a)<.01;
+    if(ok){G.st++;G.sc+=10+Math.ceil(G.left)+(G.st>1?G.st*2:0);sfx('ok')}else{G.st=0;sfx('bad')}
+    document.querySelectorAll('.opt').forEach(function(b){b.disabled=true;var x=+b.dataset.v;if(Math.abs(x-G.a)<.01)b.classList.add('good');else if(x===v)b.classList.add('bad')});
+    $('gf').innerHTML=ok?'<b>Benar! 🎉</b>':'Luas = πr² = <b>'+fm(G.a)+' cm²</b>';gTick();
+    setTimeout(gNext,1400);
+  }
+  function gEnd(){
+    G.run=false;var nr=G.sc>G.hi;if(nr){G.hi=G.sc;try{localStorage.setItem('luasHi',G.hi)}catch(e){}}
+    var rt=G.sc>=200?'Jenius lingkaran! 🏅':G.sc>=120?'Hebat! 👏':'Terus berlatih! 💪';
+    $('gbody').innerHTML='<div class="ge">🏆</div><p style="text-align:center"><b>Skor akhir: '+G.sc+'</b>'+(nr?' (rekor baru!)':'')+'<br>'+rt+'</p><div class="row" style="justify-content:center"><button class="pri" id="gst">↺ Main lagi</button></div>';
+    $('gst').onclick=function(){G.run=true;G.q=0;G.sc=0;G.st=0;gNext()};gTick();sfx('win');
+  }
+  gIntro();
+
+  function tr(){
+    if(t<tp)tp=0;
+    if(t>tp){var np=rect?n+1:n,st=Math.ceil(np/16);
+      for(var j=0;j<np;j+=st){var th=(1+0.5*j/(n+1))/1.5;if(tp<th&&t>=th)sfx('land',260+520*j/np)}
+      if(tp===0&&t<0.05)sfx('swoosh')}
+    if(u>0&&pu===0)sfx('zip');
+    tp=t;pu=u;
+  }
+  document.querySelectorAll('[data-shape]').forEach(function(b){b.onclick=function(){stop();rect=b.dataset.shape==='rect';mark('[data-shape]',b);sfx('pop');upd()}});
+  function NP(){
+    var P=Math.PI,last=$('pn-kolam'),row=document.querySelector('[data-tab]').parentNode;
+    function sl(i,l,a,b,v,st){return '<div class="ctl"><label>'+l+' <b id="'+i+'v">'+v+'</b></label><input type="range" id="'+i+'" min="'+a+'" max="'+b+'" step="'+(st||1)+'" value="'+v+'"></div>'}
+    function add(id,label,svg,ctl,note,calc){
+      var d=document.createElement('div');d.className='pn';d.id='pn-'+id;
+      d.innerHTML='<svg viewBox="0 0 260 220">'+svg+'</svg>'+ctl+'<div class="f" id="o-'+id+'"></div><p class="note">'+note+'</p>';
+      last.after(d);last=d;
+      var b=document.createElement('button');b.dataset.tab=id;b.textContent=label;row.appendChild(b);
+      d.querySelectorAll('input').forEach(function(i){i.oninput=function(){calc();sfx('tick')}});calc();
+    }
+    add('pipa','🚰 Pipa air','<rect width="260" height="220" fill="#e0f2fe" opacity=".6"/><rect id="pr" x="10" y="85" width="240" height="50" rx="8" fill="#94a3b8"/><line id="pw" x1="14" x2="246" y1="110" y2="110" stroke="#38bdf8" stroke-width="30" stroke-dasharray="14 10" style="animation:dash 1s linear infinite"/>',
+      sl('pd','Diameter pipa (cm)',1,10,4)+sl('pv','Kecepatan air (m/detik)',1,5,2),
+      'Pipa dua kali lebih lebar mengalirkan empat kali lebih banyak air. Salah memakai rumus berarti pipa terlalu kecil atau boros biaya.',
+      function(){var d=+$('pd').value,v=+$('pv').value,h=20+d*8;$('pdv').textContent=d;$('pvv').textContent=v;$('pr').setAttribute('height',h);$('pr').setAttribute('y',110-h/2);$('pw').setAttribute('stroke-width',d*8);
+        var A=P*d*d/4;$('o-pipa').innerHTML='Luas penampang = πr² = '+fm(A)+' cm². Debit = luas × kecepatan ≈ <b>'+fm(A/1e4*v*1000)+' liter/detik</b>.'});
+    add('wifi','📶 Sinyal menara','<rect width="260" height="220" fill="#ede9fe" opacity=".6"/><circle id="wc" cx="130" cy="110" r="60" fill="#a78bfa" fill-opacity=".25" stroke="#7c3aed" stroke-width="2"/><circle id="wq1" class="rip" cx="130" cy="110" r="60" fill="none" stroke="#7c3aed" stroke-width="3"/><circle id="wq2" class="rip" style="animation-delay:-1.5s" cx="130" cy="110" r="60" fill="none" stroke="#7c3aed" stroke-width="3"/><text x="130" y="118" text-anchor="middle" font-size="24">📡</text>',
+      sl('wr','Jangkauan menara r (km)',1,5,3),
+      'Operator seluler menghitung luas jangkauan untuk menentukan jumlah menara dan jumlah pengguna yang terlayani.',
+      function(){var r=+$('wr').value,A=P*r*r;$('wrv').textContent=r;['wc','wq1','wq2'].forEach(function(i){$(i).setAttribute('r',r*20)});
+        $('o-wifi').innerHTML='Luas jangkauan = πr² = '+fm(A)+' km². Jika kepadatan 1.000 orang/km², sekitar <b>'+fm(A*1000)+' orang</b> terlayani.'});
+    add('sorot','🔦 Lampu sorot','<rect width="260" height="220" fill="#1e293b"/><polygon id="sp" points="130,20 70,190 190,190" fill="#fde68a" fill-opacity=".45"/><ellipse id="se" cx="130" cy="190" rx="60" ry="14" fill="#fde68a" fill-opacity=".8"/><circle cx="130" cy="18" r="8" fill="#fbbf24"/>',
+      sl('sh','Tinggi lampu (m)',2,10,5)+sl('sa','Sudut sorot (°)',20,90,60,5),
+      'Panitia konser dan petugas lapangan memakai luas sorotan untuk menentukan jumlah lampu. Menaikkan lampu 2 kali membuat luas sorotan 4 kali lebih besar.',
+      function(){var h=+$('sh').value,a=+$('sa').value,r=h*Math.tan(a*P/360),rx=Math.min(r*10,120);$('shv').textContent=h;$('sav').textContent=a;
+        $('sp').setAttribute('points','130,20 '+(130-rx)+',190 '+(130+rx)+',190');$('se').setAttribute('rx',rx);
+        $('o-sorot').innerHTML='Jari-jari sorotan r = h × tan(½ sudut) = '+fm(r)+' m. Luas = πr² = <b>'+fm(P*r*r)+' m²</b>.'});
+    add('pivot','🌾 Irigasi pivot','<rect width="260" height="220" fill="#fef3c7"/><rect id="vf" x="30" y="10" width="200" height="200" fill="#bbf7d0" stroke="#16a34a"/><circle id="vc" cx="130" cy="110" r="100" fill="#4ade80" fill-opacity=".6"/><line id="vl" class="spin" x1="130" y1="110" x2="230" y2="110" stroke="#475569" stroke-width="5"/><circle cx="130" cy="110" r="5" fill="#1e293b"/>',
+      sl('vr','Panjang lengan r (m)',100,800,400,50),
+      'Petani besar memakai lengan penyiram berputar. Dengan rumus luas, mereka tahu berapa hektare yang tersiram dan berapa yang terbuang di sudut lahan.',
+      function(){var r=+$('vr').value,px=r/8;$('vrv').textContent=r;$('vc').setAttribute('r',px);$('vl').setAttribute('x2',130+px);
+        ['x',130-px,'y',110-px,'width',2*px,'height',2*px].forEach(function(v,i,a){if(i%2===0)$('vf').setAttribute(v,a[i+1])});
+        $('o-pivot').innerHTML='Luas tersiram = πr² = <b>'+fm(P*r*r/1e4)+' hektare</b> (1 ha = 10.000 m²). Di sudut lahan persegi, sekitar '+fm((4-P)*r*r/1e4)+' ha tidak tersiram.'});
+    add('sapi','🐄 Tali sapi','<rect width="260" height="220" fill="#bbf7d0"/><circle id="ac" cx="130" cy="110" r="45" fill="#86efac" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 4"/><g class="spin"><line id="al" x1="130" y1="110" x2="175" y2="110" stroke="#92400e" stroke-width="2"/><text id="at" x="175" y="117" font-size="22">🐄</text></g><circle cx="130" cy="110" r="5" fill="#78350f"/>',
+      sl('ar','Panjang tali r (m)',1,10,5),'Peternak menaksir rumput yang dapat dimakan sapi. Menambah tali 2 kali berarti rumput 4 kali lebih banyak, bukan 2 kali.',
+      function(){var r=+$('ar').value;$('arv').textContent=r;$('ac').setAttribute('r',r*9);$('al').setAttribute('x2',130+r*9);$('at').setAttribute('x',130+r*9);
+        $('o-sapi').innerHTML='Luas rumput = πr² = <b>'+fm(P*r*r)+' m²</b>. Jika tali ditambah 1 m, luasnya menjadi '+fm(P*(r+1)*(r+1))+' m² (bertambah '+fm(P*(2*r+1))+' m²).'});
+    var dh=0,dn=0;
+    add('dart','🎯 Dart &amp; peluang','<rect width="260" height="220" fill="#fef9c3"/><circle cx="130" cy="110" r="100" fill="#1f2937"/><circle cx="130" cy="110" r="80" fill="#f4ead2"/><circle id="dc" cx="130" cy="110" r="40" fill="#d62828"/><g id="dd"></g>',
+      sl('dr','Jari-jari area merah (papan = 100)',10,100,40,5)+'<button id="dbtn">🎯 Lempar 50 dart</button>','Peluang mengenai sasaran sama dengan luas sasaran dibagi luas papan. Inilah dasar probabilitas geometri.',
+      function(){var r=+$('dr').value;$('drv').textContent=r;$('dc').setAttribute('r',r);dh=0;dn=0;$('dd').innerHTML='';dtxt()});
+    function dtxt(){var r=+$('dr').value;$('o-dart').innerHTML='Peluang = (r/R)² = <b>'+fm(r*r/100)+'%</b>. '+(dn?'Dari '+dn+' lemparan, '+dh+' kena merah ('+fm(dh/dn*100)+'%).':'Tekan tombol untuk melempar dart acak.')}
+    $('dbtn').onclick=function(){var r=+$('dr').value,h='';for(var i=0;i<50;i++){var a=Math.random()*6.283,q=100*Math.sqrt(Math.random());dn++;if(q<=r)dh++;h+='<circle cx="'+(130+q*Math.cos(a)).toFixed(1)+'" cy="'+(110+q*Math.sin(a)).toFixed(1)+'" r="2.5" fill="#fff" stroke="#000" stroke-width=".8"/>'}$('dd').innerHTML+=h;sfx('pop');dtxt()};
+    add('cincin','🌳 Bundaran taman','<rect width="260" height="220" fill="#d1d5db"/><circle cx="130" cy="110" r="105" fill="#4b5563"/><circle id="bo" cx="130" cy="110" r="80" fill="#4ade80" stroke="#fff" stroke-dasharray="8 6" stroke-width="3"/><circle id="bi" cx="130" cy="110" r="30" fill="#fde68a"/>',
+      sl('bq','Jari-jari luar taman R (m)',5,20,16)+sl('bw','Jari-jari bagian dalam r (m)',1,15,6),'Bundaran jalan punya bagian tengah (tugu atau kolam) dan taman berbentuk cincin. Luas cincin = π(R² − r²) dipakai untuk menghitung rumput, tanah, dan biaya.',
+      function(){var R=+$('bq').value,r=Math.min(+$('bw').value,R-1);$('bqv').textContent=R;$('bwv').textContent=r;$('bo').setAttribute('r',R*5);$('bi').setAttribute('r',r*5);
+        $('o-cincin').innerHTML='Luas taman (cincin) = π(R² − r²) = <b>'+fm(P*(R*R-r*r))+' m²</b>.'});
+    add('zona','🚨 Zona evakuasi','<rect width="260" height="220" fill="#fee2e2" opacity=".7"/><circle id="zc" cx="130" cy="110" r="60" fill="#ef4444" fill-opacity=".25" stroke="#dc2626" stroke-width="2"/><circle id="zq1" class="rip" cx="130" cy="110" r="60" fill="none" stroke="#dc2626" stroke-width="3"/><circle id="zq2" class="rip" style="animation-delay:-1.5s" cx="130" cy="110" r="60" fill="none" stroke="#dc2626" stroke-width="3"/><text x="130" y="118" text-anchor="middle" font-size="22">🌋</text>',
+      sl('zr','Radius zona aman r (km)',1,10,3),'Petugas gunung api atau banjir menetapkan zona dengan radius tertentu. Radius 2 kali berarti luas 4 kali, sehingga posko, logistik, dan petugas harus jauh lebih banyak.',
+      function(){var r=+$('zr').value,A=P*r*r;$('zrv').textContent=r;['zc','zq1','zq2'].forEach(function(i){$(i).setAttribute('r',r*10)});
+        $('o-zona').innerHTML='Luas zona = πr² = <b>'+fm(A)+' km²</b>. Jika kepadatan 300 orang/km² (contoh), sekitar '+fm(A*300)+' orang perlu dievakuasi.'});
+  }
+  
+  var SB={pizza:'#f0b93a',semangka:'#ec4a5f',jeruk:'#ffa02b',ufo:'#8f9cb0',roda:'#c9ced6',kaset:'#5e402e',target:'#e8dcc0',koin:'#e5b94a',bumi:'#2b6cb0',mars:'#c9561f',jupiter:'#d4a275',saturnus:'#e6d3a3',bulan:'#bfc5cf',matahari:'#ffa000',jam:'#f3f4f6',basket:'#e8731a'},IM=null,IK='';
+  function getIM(R){var k=skin+Math.round(R*10)+'_'+dpr;if(k===IK)return IM;IK=k;var S=Math.ceil(2*R*dpr),cn=document.createElement('canvas');cn.width=cn.height=S;var g=cn.getContext('2d');g.scale(S/(2*R),S/(2*R));g.translate(R,R);paint(g,R);return IM=cn}
+  function paint(g,R){
+    var sd=7,k=skin,i;function rnd(){sd=(sd*9301+49297)%233280;return sd/233280}
+    function c(r,col){g.beginPath();g.arc(0,0,r*R,0,7);g.fillStyle=col;g.fill()}
+    function d(x,y,r,col){g.beginPath();g.arc(x*R,y*R,r*R,0,7);g.fillStyle=col;g.fill()}
+    function rg(a,b,col){g.beginPath();g.arc(0,0,(a+b)/2*R,0,7);g.lineWidth=(b-a)*R;g.strokeStyle=col;g.stroke()}
+    function l(a,b,x,y,col,w){g.beginPath();g.moveTo(a*R,b*R);g.lineTo(x*R,y*R);g.strokeStyle=col;g.lineWidth=w;g.stroke()}
+    function sc(m,r0,rr,col){for(var j=0;j<m;j++){var a=rnd()*6.283,q=Math.sqrt(rnd())*r0;d(Math.cos(a)*q,Math.sin(a)*q,rr,col)}}
+    function sp(m,r0,r1,col,w){for(var j=0;j<m;j++){var a=j*6.283/m;l(Math.cos(a)*r0,Math.sin(a)*r0,Math.cos(a)*r1,Math.sin(a)*r1,col,w)}}
+    if(k==='pizza'){c(1,'#c8823a');c(.9,'#f7c948');sc(8,.75,.1,'#c0392b');sc(16,.8,.03,'#2f9e44');sc(8,.8,.035,'#222')}
+    else if(k==='semangka'){c(1,'#2e9e4f');c(.95,'#eef8cc');c(.9,'#f0476a');sc(14,.7,.03,'#222')}
+    else if(k==='jeruk'){c(1,'#ff8a00');c(.93,'#ffe8b0');c(.88,'#ffa72b');sp(8,0,.88,'#ffe8b0',3);sc(40,.8,.02,'#ffc861');c(.06,'#ffe8b0')}
+    else if(k==='ufo'){c(1,'#475569');c(.92,'#a3afc0');rg(.55,.6,'#64748b');c(.4,'#7ee8fa');c(.28,'#bff3fc');d(-.1,-.1,.07,'#fff');for(i=0;i<10;i++)d(Math.cos(i*.628)*.76,Math.sin(i*.628)*.76,.04,'#fde047')}
+    else if(k==='roda'){c(1,'#111827');c(.82,'#9ca3af');c(.75,'#e5e7eb');sp(8,.12,.75,'#6b7280',3);c(.12,'#374151');c(.05,'#d1d5db')}
+    else if(k==='kaset'){c(1,'#3b2a1f');c(.9,'#6b4a36');rg(.5,.55,'#8b6a52');c(.28,'#f3f4f6');c(.2,'#374151');sp(6,.1,.2,'#f3f4f6',3)}
+    else if(k==='target'){[[1,'#111'],[.95,'#f4ead2'],[.75,'#1f2937'],[.7,'#f4ead2'],[.5,'#d62828'],[.35,'#f4ead2'],[.2,'#16a34a'],[.08,'#d62828']].forEach(function(x){c(x[0],x[1])})}
+    else if(k==='koin'){c(1,'#b8860b');c(.95,'#f6d365');rg(.82,.86,'#c9971c');sp(36,.88,.93,'#c9971c',2);g.fillStyle='#9a6f06';g.textAlign='center';g.textBaseline='middle';g.font='bold '+.5*R+'px sans-serif';g.fillText('500',0,0);g.font='bold '+.18*R+'px sans-serif';g.fillText('RUPIAH',0,.45*R);g.fillText('★',0,-.45*R)}
+    else if(k==='bumi'){c(1,'#93c5fd');c(.96,'#1d4ed8');[[-.3,-.25,.27],[-.1,0,.22],[-.15,.3,.18],[.45,-.3,.2],[.55,-.05,.17],[-.6,.2,.15]].forEach(function(x){d(x[0],x[1],x[2],'#2f9e44')});d(0,-.95,.22,'#fff');d(0,.97,.18,'#fff');sc(10,.85,.09,'rgba(255,255,255,.55)')}
+    else if(k==='mars'){c(1,'#c1440e');c(.97,'#d9632c');d(-.3,.1,.28,'#8a2f0a');d(.25,-.15,.2,'#a8380b');d(.1,.45,.15,'#a8380b');d(0,-.95,.22,'#fff');sc(8,.8,.07,'#b34a1b')}
+    else if(k==='jupiter'||k==='saturnus'){var cl=k==='jupiter'?['#e8c9a0','#c98c5a','#f1dcc0','#b7794a','#ead2b0','#c4875a','#f0dcc2','#a56b43']:['#f1e2b8','#d9c38a','#efe0b5','#cdb77b','#f3e6c0','#d6c086','#eddcae','#c4ad70'];cl.forEach(function(x,j){g.fillStyle=x;g.fillRect(-R,-R+j*R/4,2*R,R/4+1)});if(k==='jupiter')d(.3,.3,.16,'#b5472a');else{g.beginPath();g.ellipse(0,0,.98*R,.3*R,-.35,0,7);g.strokeStyle='rgba(120,95,50,.8)';g.lineWidth=.06*R;g.stroke()}}
+    else if(k==='bulan'){c(1,'#9ca3af');c(.97,'#d1d5db');sc(10,.8,.09,'#a9afba');sc(14,.85,.04,'#b9bfc9')}
+    else if(k==='matahari'){var gr=g.createRadialGradient(0,0,0,0,0,R);gr.addColorStop(0,'#fff3a0');gr.addColorStop(.6,'#ffb100');gr.addColorStop(1,'#ff6a00');g.fillStyle=gr;g.fillRect(-R,-R,2*R,2*R);sc(6,.7,.05,'#d9480f')}
+    else if(k==='jam'){c(1,'#1f2937');c(.93,'#fff');sp(12,.75,.88,'#111',3);l(0,0,0,-.55,'#111',5);l(0,0,.36,.16,'#111',5);l(0,0,-.1,.62,'#d62828',2);c(.05,'#d62828')}
+    else if(k==='basket'){c(1,'#e8731a');l(-1,0,1,0,'#222',3);l(0,-1,0,1,'#222',3);g.strokeStyle='#222';g.lineWidth=3;g.beginPath();g.arc(-1.25*R,0,R,-1,1);g.stroke();g.beginPath();g.arc(1.25*R,0,R,Math.PI-1,Math.PI+1);g.stroke()}
+  }
+  (function(){var tt=$('ttl'),i=0;'Pembuktian Luas Lingkaran'.split(' ').forEach(function(w){var wd=document.createElement('span');wd.className='wd';w.split('').forEach(function(ch){var sp=document.createElement('span');sp.className='lt';sp.textContent=ch;sp.style.cssText='--h:'+(20+i*12)+';animation-delay:'+(i*0.09)+'s';i++;wd.appendChild(sp)});tt.appendChild(wd);tt.appendChild(document.createTextNode(' '))})})();
+  function av(o){return '<svg viewBox="0 0 120 150"><g class="bob"><rect x="22" y="95" width="76" height="55" rx="24" fill="'+o.r+'"/><circle cx="60" cy="58" r="32" fill="#f1c9a5"/>'+o.h+'<circle cx="49" cy="56" r="3.5" fill="#222" class="blink"/><circle cx="71" cy="56" r="3.5" fill="#222" class="blink"/><path d="M51 69q9 8 18 0" stroke="#b45309" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>'}
+  var FG=[['Archimedes','Yunani, ±287–212 SM','Ia menunjukkan bahwa luas lingkaran sama dengan luas segitiga siku-siku yang alasnya keliling dan tingginya jari-jari, yaitu ½ × K × r = πr². Ia mengepung lingkaran dengan segi-96 di dalam dan di luar untuk menaksir π.',{r:'#e5e7eb',h:'<path d="M30 60q0 42 30 46q30-4 30-46q-8 20-30 20q-22 0-30-20z" fill="#f3f4f6"/><path d="M30 52q2-14 8-20M90 52q-2-14-8-20" stroke="#f3f4f6" stroke-width="7" fill="none" stroke-linecap="round"/>'}],
+    ['Liu Hui','Tiongkok, abad ke-3 M','Ia membagi lingkaran menjadi segi banyak hingga 3.072 sisi dan memotong-motongnya menjadi bagian kecil. Hasilnya π ≈ 3,1416. Gagasan memotong dan menyusun ulang ini sejalan dengan animasi di halaman ini.',{r:'#b91c1c',h:'<path d="M28 54q2-32 32-32t32 32q-32-12-64 0z" fill="#1f2937"/><rect x="52" y="10" width="16" height="16" rx="6" fill="#1f2937"/>'}],
+    ['Zu Chongzhi','Tiongkok, ±429–500 M','Ia menaksir 3,1415926 < π < 3,1415927 dan memperkenalkan pecahan 355/113. Ketelitian ini bertahan hampir seribu tahun.',{r:'#1d4ed8',h:'<rect x="30" y="20" width="60" height="16" rx="4" fill="#7c2d12"/><path d="M28 54q2-18 32-18t32 18q-32-10-64 0z" fill="#1f2937"/>'}],
+    ['Jamshid al-Kashi','Persia, abad ke-15 M','Astronom di Samarkand ini menghitung π hingga 16 angka desimal pada tahun 1424, jauh melampaui ketelitian sebelumnya.',{r:'#047857',h:'<path d="M24 56q4-38 36-38t36 38q-36-16-72 0z" fill="#fff" stroke="#e5e7eb" stroke-width="2"/><path d="M34 72q26 24 52 0q-4 22-26 22t-26-22z" fill="#374151"/>'}]];
+  FG.forEach(function(x,i){var b=document.createElement('button');b.textContent=x[0];b.onclick=function(){$('av').innerHTML=av(x[3]);$('fn').textContent=x[0];$('fe').textContent=x[1];$('ft').textContent=x[2];mark('#fgb button',b);sfx('pop')};$('fgb').appendChild(b);if(!i)b.onclick()});
+  var hm=6;
+  function hp(m){var a='',b='',R=90,P=Math.PI,i,an,rr=R/Math.cos(P/m);for(i=0;i<m;i++){an=2*P*i/m-P/2;a+=(110+R*Math.cos(an)).toFixed(1)+','+(110+R*Math.sin(an)).toFixed(1)+' ';an+=P/m;b+=(110+rr*Math.cos(an)).toFixed(1)+','+(110+rr*Math.sin(an)).toFixed(1)+' '}
+    $('hp1').setAttribute('points',a);$('hp2').setAttribute('points',b);
+    $('hr').innerHTML='Segi-<b>'+m+'</b>: '+(m*Math.sin(P/m)).toFixed(5).replace('.',',')+' &lt; π &lt; '+(m*Math.tan(P/m)).toFixed(5).replace('.',',')}
+  hp(hm);setInterval(function(){if(document.body.dataset.view!=='sejarah')return;hm=hm>=96?6:hm*2;hp(hm);sfx('tick')},1500);
+  document.querySelectorAll('#nav button').forEach(function(b){b.onclick=function(){var v=b.dataset.v;document.body.dataset.view=v;mark('#nav button',b);sfx('tick');if(v==='bukti'||v==='tampil'){size();draw()}if(v!=='game'&&G.run)gIntro();window.scrollTo({top:0,behavior:'smooth'})}});
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',upd);
   window.addEventListener('resize',function(){size();draw()});
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
